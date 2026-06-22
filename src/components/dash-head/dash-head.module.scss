@@ -1,0 +1,336 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  transition: 0.3s ease;
+  background: var(--white);
+  padding: 10px 17px;
+  height: 60px;
+  border-bottom: 1px solid var(--stroke);
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  &__logo {
+    width: 155px;
+    display: flex;
+    img {
+      width: 100%;
+    }
+  }
+  &__side {
+    margin-right: 90px;
+  }
+  &__main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    &-row {
+      display: flex;
+      align-items: center;
+    }
+  }
+  &__action {
+    display: flex;
+    align-items: center;
+  }
+  &__select {
+    width: 224px;
+  }
+  &__buttons {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    border: 1px solid var(--stroke);
+    border-radius: 20px;
+    margin: 0 20px;
+    position: relative;
+  }
+  &__drop {
+    margin-right: 20px;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    background: transparent;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-right: 20px;
+    color: var(--gray);
+    &:last-child {
+      margin: 0;
+    }
+    &:hover {
+      opacity: 1;
+      color: var(--primary);
+    }
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+    &:last-child {
+      margin: 0;
+    }
+    button {
+      svg {
+        pointer-events: none;
+      }
+    }
+  }
+  &Tag {
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    &:hover {
+      opacity: 1;
+      img {
+        transform: scale(1.1);
+      }
+    }
+    &__inner {
+      display: inline-flex;
+      position: relative;
+      padding: 5px 10px;
+      &::before {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        content: "";
+        width: calc(100% + 2px);
+        height: calc(100% + 2px);
+        border-radius: 5px;
+        background: linear-gradient(90deg, #ea9e87 0%, #82b8ff 100%);
+        pointer-events: none;
+      }
+      &::after {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        content: "";
+        width: 100%;
+        height: 100%;
+        border-radius: 5px;
+        background: var(--bg-gray);
+        pointer-events: none;
+      }
+    }
+    h6 {
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 14px;
+      position: relative;
+      z-index: 2;
+    }
+    span {
+      width: 26px;
+      display: flex;
+      margin-right: 10px;
+      img {
+        width: 100%;
+        transition: 0.3s ease;
+      }
+    }
+  }
+}
+.burger {
+  display: none;
+}
+// 1180px
+@include xlg-xxlg {
+  .header {
+    &__side {
+      display: flex;
+      align-items: center;
+      margin-right: 30px;
+    }
+    &__main {
+      justify-content: flex-end;
+    }
+    &__search {
+      margin-right: 20px;
+    }
+    &__buttons {
+      margin: 0 16px;
+    }
+    &Tag {
+      margin-right: 16px;
+      &__inner {
+        display: none;
+      }
+      span {
+        margin: 0;
+      }
+    }
+  }
+  .burger {
+    display: block;
+    cursor: pointer;
+    @include transition;
+    position: relative;
+    width: 24px;
+    height: 24px;
+    margin-right: 15px;
+    &:hover {
+      opacity: 1;
+      &::before {
+        background: var(--primary);
+      }
+      &::after {
+        background: var(--primary);
+      }
+      span {
+        background: var(--primary);
+      }
+    }
+    &::before {
+      top: 20%;
+      width: 67%;
+      height: 2px;
+      border-radius: 3px;
+      background-color: #141b34;
+      transition: all 0.3s ease;
+      content: "";
+      position: absolute;
+      left: 50%;
+      @include transformX;
+    }
+    span {
+      top: 50%;
+      width: 67%;
+      height: 2px;
+      border-radius: 3px;
+      background-color: #141b34;
+      transition: all 0.3s ease;
+      position: absolute;
+      left: 50%;
+      @include transform;
+      @include transition;
+    }
+    &::after {
+      bottom: 20%;
+      width: 67%;
+      height: 2px;
+      border-radius: 3px;
+      background-color: #141b34;
+      transition: all 0.3s ease;
+      content: "";
+      position: absolute;
+      left: 50%;
+      @include transformX;
+    }
+    &.active {
+      &::before {
+        top: 50%;
+        -webkit-transform: translate(-50%, -50%) rotate(45deg);
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
+      span {
+        opacity: 0;
+      }
+      &::after {
+        bottom: 50%;
+        -webkit-transform: translate(-50%, 50%) rotate(-45deg);
+        transform: translate(-50%, 50%) rotate(-45deg);
+      }
+    }
+  }
+}
+// 930px
+@include md-lg {
+  .header {
+    &__select {
+      width: 150px;
+    }
+    &__side {
+      margin-right: 12px;
+    }
+    &__search {
+      margin-right: 10px;
+    }
+    &__buttons {
+      margin: 0 12px;
+    }
+    &Tag {
+      margin-right: 12px;
+    }
+  }
+}
+// 750px
+@include sm-md {
+  .header {
+    height: 116px;
+    padding: 0 17px;
+    &__inner {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--stroke);
+    }
+    &__side {
+      margin-right: 10px;
+    }
+    &__search {
+      position: absolute;
+      bottom: 10px;
+      left: 17px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      z-index: 10;
+    }
+    &__action {
+      position: absolute;
+      bottom: 10px;
+      right: 17px;
+    }
+    &__buttons {
+      margin: 0 10px 0 0;
+    }
+    &__select {
+      width: 166px;
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  .header {
+    padding: 0 13px;
+    &__search {
+      left: 13px;
+    }
+  }
+}
+// 380px
+@include xxxsm-xxsm {
+  .header {
+    &__logo {
+      width: 130px;
+    }
+    &__buttons {
+      button {
+        width: 18px;
+        height: 18px;
+        margin-right: 16px;
+      }
+    }
+  }
+  .burger {
+    margin-right: 10px;
+  }
+}
+@keyframes sticky {
+  0% {
+    top: -60px;
+    opacity: 0;
+  }
+  100% {
+    top: 0;
+    opacity: 1;
+  }
+}

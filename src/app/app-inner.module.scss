@@ -1,0 +1,51 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.app {
+  padding: 90px 50px 50px 262px;
+  min-height: 100vh;
+  background: var(--bg-gray);
+  overflow: hidden;
+  &.sm {
+    padding: 90px 17px 50px;
+    overflow: visible;
+  }
+}
+.burger {
+  display: none;
+}
+// 1380px
+@include xxxlg-xxxxlg {
+  .app {
+    padding: 80px 24px 24px 256px;
+    &.sm {
+      padding: 80px 17px 24px;
+    }
+  }
+}
+// 1180px
+@include xlg-xxlg {
+  .app {
+    padding: 80px 20px 24px 20px;
+    &.sm {
+      padding: 80px 20px 24px;
+      // overflow: hidden;
+    }
+  }
+}
+// 750px
+@include sm-md {
+  .app {
+    padding: 146px 17px 4px 17px;
+    &.sm {
+      padding: 146px 17px 24px;
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  .app {
+    padding: 146px 13px 24px 13px;
+    &.sm {
+      padding: 146px 13px 24px;
+    }
+  }
+}

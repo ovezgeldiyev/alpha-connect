@@ -1,0 +1,81 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1001;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 17px;
+  display: flex;
+  overflow-y: auto;
+  &.sm {
+    h3 {
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 19px;
+    }
+  }
+  &__inner {
+    width: 100%;
+    max-width: 532px;
+    margin: auto;
+    padding: 30px;
+    background: var(--white);
+    border-radius: 10px;
+    position: relative;
+    &-close {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      color: var(--gray);
+      background: transparent;
+      cursor: pointer;
+      transition: 0.3s ease;
+      &:hover {
+        color: var(--primary);
+      }
+      svg {
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+    }
+  }
+  &__head {
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  &__body {
+    display: flex;
+    flex-direction: column;
+  }
+}
+// 540px
+@include xsm-sm {
+  .modal {
+    padding: 0;
+    overflow: hidden;
+    &__inner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 0;
+      max-width: unset;
+      margin: 0;
+      padding: 50px 20px 40px;
+      height: 100%;
+      overflow-y: auto;
+      &-close {
+        position: absolute;
+        top: 17px;
+        right: 17px;
+        width: 30px;
+        height: 30px;
+      }
+    }
+  }
+}

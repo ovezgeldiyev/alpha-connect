@@ -1,0 +1,178 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.search {
+  display: flex;
+  position: relative;
+  width: 485px;
+  &.uniq {
+    input {
+      border-radius: 20px;
+    }
+  }
+  &:hover {
+    input {
+      border-color: var(--main);
+    }
+  }
+  &__outer {
+    display: flex;
+  }
+  &__filter {
+    width: 38px;
+    height: 40px;
+    border: 1px solid var(--stroke);
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+    transition: 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 10px;
+    color: var(--gray-light);
+    &:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+  input {
+    font-family: var(--main-font);
+    width: 100%;
+    transition: 0.3s ease;
+    resize: unset;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 16px;
+    padding: 11px 50px 11px 20px;
+    background: var(--white);
+    border: 1px solid var(--stroke);
+    border-radius: 10px;
+    -webkit-appearance: none;
+    color: var(--main);
+    &:focus {
+      border-color: var(--primary);
+      & ~ button {
+        color: var(--primary);
+      }
+    }
+    &::placeholder {
+      color: var(--gray-light);
+    }
+  }
+  button {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    transform: translateY(-50%);
+    background: transparent;
+    cursor: pointer;
+    transition: 0.3s ease;
+    color: var(--gray-light);
+    z-index: 2;
+    &:hover {
+      color: var(--primary);
+    }
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+// 1380px
+@include xxxlg-xxxxlg {
+  .search {
+    width: 350px;
+  }
+}
+// 1180px
+@include xlg-xxlg {
+  .search {
+    &.uniq {
+      width: 24px; 
+      transition: width 0.3s ease;
+
+      input {
+        width: 0;
+        opacity: 0;
+        padding: 0;
+        visibility: hidden;
+        transition:
+          width 0.3s ease,
+          opacity 0.3s ease,
+          padding 0.3s ease;
+      }
+
+      button {
+        right: 0;
+        transition: right 0.3s ease;
+      }
+
+      &.active {
+        width: 200px; 
+        flex: 1;
+
+        input {
+          width: 100%;
+          opacity: 1;
+          visibility: visible;
+          padding: 10px 50px 10px 20px;
+        }
+
+        button {
+          right: 20px;
+        }
+      }
+    }
+  }
+}
+// 930px
+@include md-lg {
+  .search {
+    &.uniq {
+      &.active {
+        width: 170px;
+      }
+    }
+  }
+}
+// 750px
+@include sm-md {
+  .search {
+    width: unset;
+    flex: 1;
+    &.uniq {
+      &.active {
+        width: 180px;
+      }
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  .search {
+    &.uniq {
+      &.active {
+        width: 140px;
+        input {
+          padding: 8px 40px 8px 10px;
+        }
+        button {
+          right: 10px;
+        }
+      }
+      button {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+}
+// 390px
+@include xxxsm-xxsm {
+}

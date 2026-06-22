@@ -1,0 +1,84 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.account {
+  position: relative;
+  z-index: 5;
+  &__avatar {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    img {
+      @include fullImage;
+    }
+  }
+  &__menu {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    padding: 20px;
+    background: var(--white);
+    border: 1px solid var(--stroke-dark);
+    border-radius: 10px;
+    width: 320px;
+  }
+  &Profile {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    &__avatar {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      margin-right: 10px;
+      border-radius: 50%;
+      overflow: hidden;
+      img {
+        @include fullImage;
+      }
+    }
+    &__name {
+      flex: 1;
+      h6 {
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 17px;
+        margin-bottom: 5px;
+      }
+      p {
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 15px;
+      }
+    }
+  }
+  &Link {
+    display: flex;
+    align-items: center;
+    color: var(--main);
+    margin-bottom: 20px;
+    background: transparent;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-family: var(--main-font);
+    width: 100%;
+    &:last-child {
+      margin: 0;
+    }
+    &:hover {
+      opacity: 1;
+      color: var(--primary);
+      svg {
+        color: var(--primary);
+      }
+    }
+    svg {
+      width: 20px;
+      height: 20px;
+      margin-right: 10px;
+      color: var(--gray);
+      transition: 0.3s ease;
+    }
+  }
+}

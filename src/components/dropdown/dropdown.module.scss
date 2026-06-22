@@ -1,0 +1,57 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.dropdown {
+  position: relative;
+  cursor: pointer;
+  &.active {
+    z-index: 2;
+  }
+  &.sm {
+    .dropdown {
+      &__btn {
+        width: 20px;
+        height: 20px;
+        color: var(--gray);
+        &:hover {
+          color: var(--primary);
+        }
+      }
+    }
+  }
+  &__btn {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #141b34;
+    @include transition;
+    &:hover {
+      color: var(--primary);
+    }
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+  &__options {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    width: 100px;
+    padding: 8px 12px;
+    background: var(--white);
+    border: 1px solid var(--stroke);
+    border-radius: 8px;
+    font-size: 12px;
+    div {
+      transition: 0.3s ease;
+      margin-bottom: 4px;
+      &:last-child {
+        margin: 0;
+      }
+      &:hover {
+        color: var(--primary);
+      }
+    }
+  }
+}
